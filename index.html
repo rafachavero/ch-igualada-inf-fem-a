@@ -43,6 +43,7 @@
     <nav class="nav-tabs" aria-label="Módulos de análisis">
       <div class="container nav-tabs-inner">
         <button class="tab-btn active" data-tab="overview" type="button">🎯 Pizarra & Próximo Rival</button>
+        <button class="tab-btn" data-tab="videos" type="button">🎥 Videoteca & Jugadas</button>
         <button class="tab-btn" data-tab="charts" type="button">📊 Gráficas y Goles</button>
         <button class="tab-btn" data-tab="scouting" type="button">🔍 Scouting Exhaustivo (8)</button>
         <button class="tab-btn" data-tab="scorers" type="button">🥅 Goleadoras & Actas</button>
@@ -139,6 +140,77 @@
                 Entre el 2º y el 5º solo hay ~4 pts proyectados. Blindar <em>Les Comes</em> (objetivo 12/14 pts, empezando el <code>13/12</code> ante un Sant Quirze que cedió sus 3 derrotas fuera) y no desconectarse en los últimos 3' a domicilio para proteger el <em>average</em> de vuelta.
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB VIDEOS: VIDEOTECA & VIDEO-SCOUTING -->
+    <section class="tab-panel" id="tab-videos">
+      <div class="section-intro">
+        <div>
+          <h2>🎥 Sala de Vídeo-Scouting · Partidos Completos y Análisis de Jugadas</h2>
+          <p class="muted">Visualiza los partidos verificados de los rivales (y auto-scouting propio), salta a minutos clave y anota sistemas para compartir con el cuerpo técnico.</p>
+        </div>
+        <div class="control-group">
+          <label for="video-team-filter">Filtrar equipo:</label>
+          <select id="video-team-filter" class="select-input"></select>
+        </div>
+      </div>
+
+      <div class="video-workspace-grid">
+        <!-- Player & Playlist -->
+        <div class="video-main-col">
+          <div class="card video-player-card">
+            <div class="video-aspect-box" id="video-iframe-container"></div>
+            <div class="video-meta-bar" id="video-meta-bar"></div>
+            <div class="plan-box analyst-guide-box" id="video-analyst-focus"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-flex" style="margin-bottom:0.65rem;">
+              <h3>Catálogo de Partidos Verificados</h3>
+              <span class="muted small" id="video-count-label"></span>
+            </div>
+            <div class="video-playlist-grid" id="video-playlist-grid"></div>
+          </div>
+        </div>
+
+        <!-- Coach Tactical Tagging Notepad -->
+        <div class="video-notes-col">
+          <div class="card">
+            <div class="card-header-flex" style="margin-bottom:0.65rem;">
+              <div>
+                <span class="badge badge-blue">PIZARRA DE CORTES</span>
+                <h3 style="margin-top:0.25rem;">Cuaderno de Jugadas del Entrenador</h3>
+              </div>
+              <button class="btn btn-sm btn-primary" id="copy-whatsapp-notes" type="button" title="Copiar cortes para WhatsApp">📲 Copiar WhatsApp</button>
+            </div>
+            <p class="muted small" style="margin-bottom:0.8rem;">Marca el minuto del vídeo (ej. <code>14:20</code> o <code>1:02:15</code>) y pulsa sobre un corte guardado para saltar directamente a esa jugada en el reproductor.</p>
+
+            <div class="tag-pills-row" id="video-tag-pills">
+              <button type="button" class="tag-chip active" data-tag="⚔️ Ataque Rival">⚔️ Ataque Rival</button>
+              <button type="button" class="tag-chip" data-tag="🛡️ Sistema Defensivo">🛡️ Defensa</button>
+              <button type="button" class="tag-chip" data-tag="⚡ Transición / Oleada">⚡ Contraataque</button>
+              <button type="button" class="tag-chip" data-tag="🎯 Jugadora Clave">🎯 Jugadora Clave</button>
+              <button type="button" class="tag-chip" data-tag="📋 Pizarra / Golpe Franco">📋 Pizarra / GF</button>
+            </div>
+
+            <form id="video-clip-form" class="clip-form">
+              <div class="clip-form-row">
+                <input type="text" id="clip-time-input" class="text-input clip-time" placeholder="Min (ej. 18:30)" required />
+                <input type="text" id="clip-note-input" class="text-input clip-text" placeholder="Ej: Cruce central-lateral izq. para tiro de #45..." required />
+                <button type="submit" class="btn btn-primary">➕ Añadir</button>
+              </div>
+            </form>
+
+            <div id="video-clips-list" class="video-clips-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>📡 Canales en Directo & Cámaras de Pabellón</h3>
+            <p class="muted small" style="margin-bottom:0.75rem;">Enlaces directos a las emisiones semanales (YouTube <code>/streams</code> y cámara fija MyPlay) para espiar partidos en vivo. <em>Nota: CEH Vendrell y Poblenou Blanc no tienen partidos de Infantil Femení publicados en abierto.</em></p>
+            <div class="live-channels-list" id="live-channels-list"></div>
           </div>
         </div>
       </div>

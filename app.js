@@ -175,11 +175,19 @@
 
     const hTeam = getTeamObj(m.home);
     const aTeam = getTeamObj(m.away);
+    const oppVideosCount = DATA.videoteca ? DATA.videoteca.videos.filter((v) => v.team === opp.team).length : 0;
+    const videoJumpBtn =
+      oppVideosCount > 0
+        ? `<button type="button" class="btn btn-sm btn-primary jump-video-btn" data-vteam="${opp.team}">🎥 Ver ${oppVideosCount} Partido(s) de ${opp.short_name}</button>`
+        : "";
 
     document.getElementById("matchup-scoreboard").innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
         <span class="badge ${badgeCls}">${m.competitiveness_tag}</span>
-        <span class="muted small">${m.ig_is_home ? "🏠 Jugamos en Les Comes" : "🚌 Desplazamiento Visitante"}</span>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <span class="muted small">${m.ig_is_home ? "🏠 Jugamos en Les Comes" : "🚌 Desplazamiento Visitante"}</span>
+          ${videoJumpBtn}
+        </div>
       </div>
       <div class="versus-row">
         <div>
@@ -746,6 +754,7 @@
     const proj = t.projection;
 
     const h2hRelated = DATA.h2h_phase1.filter((h) => h.team_a === t.team || h.team_b === t.team);
+    const tVideosCount = DATA.videoteca ? DATA.videoteca.videos.filter((v) => v.team === t.team).length : 0;
 
     document.getElementById("scouting-detail-container").innerHTML = `
       <div class="card">
@@ -755,7 +764,10 @@
             <h2 style="margin-top:0.35rem;">${t.team} (${t.short_name})</h2>
             <p class="muted">${pr.style_tag} · Pista: ${pr.venue}</p>
           </div>
-          <div>${renderFormPills(p1.last5)}</div>
+          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+            ${tVideosCount > 0 ? `<button type="button" class="btn btn-sm btn-primary jump-video-btn" data-vteam="${t.team}">🎥 Ver ${tVideosCount} Vídeo(s)</button>` : ""}
+            <div>${renderFormPills(p1.last5)}</div>
+          </div>
         </div>
 
         <div class="stat-mini-grid">
@@ -1264,6 +1276,273 @@
       .join("");
   }
 
+  /* ================= VIDEOTECA & COACH VIDEO TAGGING ================= */
+  let activeVideoId = null;
+  let activeClipTag = "⚔️ Ataque Rival";
+  const CLIPS_STORAGE_KEY = "chi_video_clips_v1";
+
+  function loadSavedClips() {
+    try {
+      return JSON.parse(localStorage.getItem(CLIPS_STORAGE_KEY) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveClipsMap(map) {
+    localStorage.setItem(CLIPS_STORAGE_KEY, JSON.stringify(map));
+  }
+
+  function parseTimestampToSeconds(str) {
+    const clean = String(str || "").trim();
+    if (!clean) return 0;
+    if (/^\d+$/.test(clean)) return Number(clean) * 60;
+    const parts = clean.split(":").map((p) => parseInt(p, 10) || 0);
+    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    return 0;
+  }
+
+  function activateTabByName(tabName) {
+    const btns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+    btns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === tabName));
+    panels.forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openVideotecaForTeam(teamName) {
+    if (!DATA.videoteca) return;
+    const sel = document.getElementById("video-team-filter");
+    sel.value = teamName;
+    activateTabByName("videos");
+    renderVideoPlaylist(teamName, true);
+  }
+
+  function initVideotecaTab() {
+    if (!DATA.videoteca) return;
+    const videos = DATA.videoteca.videos || [];
+    const sel = document.getElementById("video-team-filter");
+
+    const teamsWithCount = DATA.teams.map((t) => ({
+      team: t.team,
+      short: t.short_name,
+      count: videos.filter((v) => v.team === t.team).length,
+    }));
+
+    sel.innerHTML =
+      `<option value="ALL">Todos los partidos verificados (${videos.length})</option>` +
+      teamsWithCount
+        .map(
+          (tc) =>
+            `<option value="${tc.team}">${tc.short} (${tc.count > 0 ? tc.count + " vídeos" : "sin vídeo público"})</option>`
+        )
+        .join("");
+
+    sel.addEventListener("change", () => renderVideoPlaylist(sel.value, true));
+
+    // Tag chips
+    document.querySelectorAll("#video-tag-pills .tag-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#video-tag-pills .tag-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeClipTag = chip.getAttribute("data-tag");
+      });
+    });
+
+    // Add clip form
+    document.getElementById("video-clip-form").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      if (!activeVideoId) return;
+      const tIn = document.getElementById("clip-time-input");
+      const nIn = document.getElementById("clip-note-input");
+      const timeStr = tIn.value.trim();
+      const noteStr = nIn.value.trim();
+      if (!timeStr || !noteStr) return;
+
+      const map = loadSavedClips();
+      if (!map[activeVideoId]) map[activeVideoId] = [];
+      map[activeVideoId].push({
+        time: timeStr,
+        seconds: parseTimestampToSeconds(timeStr),
+        tag: activeClipTag,
+        note: noteStr,
+      });
+      map[activeVideoId].sort((a, b) => a.seconds - b.seconds);
+      saveClipsMap(map);
+      tIn.value = "";
+      nIn.value = "";
+      renderActiveVideoClips();
+    });
+
+    // WhatsApp copy
+    document.getElementById("copy-whatsapp-notes").addEventListener("click", async () => {
+      const v = videos.find((x) => x.id === activeVideoId);
+      if (!v) return;
+      const clips = loadSavedClips()[activeVideoId] || [];
+      const lines = [
+        `🤾‍♀️ *VÍDEO-SCOUTING CH IGUALADA INF. FEM. A*`,
+        `🎥 *Partido:* ${v.title}`,
+        `🎯 *Foco:* ${v.analyst_focus}`,
+        `🔗 ${v.url}`,
+        ``,
+      ];
+      if (clips.length === 0) {
+        lines.push(`_(Sin cortes individuales anotados todavía)_`);
+      } else {
+        lines.push(`*Cortes tácticos seleccionados:*`);
+        clips.forEach((c) => {
+          lines.push(`• *[${c.time}]* ${c.tag}: ${c.note} -> https://youtu.be/${v.youtube_id}?t=${c.seconds}`);
+        });
+      }
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        const btn = document.getElementById("copy-whatsapp-notes");
+        const old = btn.textContent;
+        btn.textContent = "✅ ¡Copiado!";
+        setTimeout(() => (btn.textContent = old), 2000);
+      } catch (_) {}
+    });
+
+    // Live channels directory
+    document.getElementById("live-channels-list").innerHTML = (DATA.videoteca.live_channels || [])
+      .map(
+        (ch) => `
+        <div class="live-channel-row">
+          <div>
+            <strong>${ch.platform}</strong>
+            <div class="muted small">${ch.note}</div>
+          </div>
+          <a class="btn btn-sm btn-outline" href="${ch.url}" target="_blank" rel="noopener">Abrir ↗</a>
+        </div>`
+      )
+      .join("");
+
+    // Global delegation for jump-video-btn across all tabs
+    document.body.addEventListener("click", (e) => {
+      const btn = e.target.closest(".jump-video-btn");
+      if (btn) {
+        openVideotecaForTeam(btn.getAttribute("data-vteam"));
+      }
+    });
+
+    renderVideoPlaylist("ALL", true);
+  }
+
+  function renderVideoPlaylist(teamFilter, autoSelectFirst) {
+    const allVideos = DATA.videoteca.videos || [];
+    const list = teamFilter === "ALL" ? allVideos : allVideos.filter((v) => v.team === teamFilter);
+    document.getElementById("video-count-label").textContent = `${list.length} partido(s) disponible(s)`;
+
+    const grid = document.getElementById("video-playlist-grid");
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="muted small" style="padding:0.8rem;">No existen grabaciones públicas de Infantil Femení para este equipo en YouTube ni OTTs. Revisa el directorio de canales en directo a la derecha por si emiten en vivo durante esta 2ª Fase.</div>`;
+      return;
+    }
+
+    if (autoSelectFirst || !list.some((v) => v.id === activeVideoId)) {
+      activeVideoId = list[0].id;
+    }
+
+    grid.innerHTML = list
+      .map(
+        (v) => `
+        <button type="button" class="video-thumb-card ${v.id === activeVideoId ? "active" : ""}" data-vid="${v.id}">
+          <div class="thumb-img-wrap">
+            <img src="https://i.ytimg.com/vi/${v.youtube_id}/mqdefault.jpg" alt="${v.title}" loading="lazy" />
+            <span class="thumb-duration">${v.duration}</span>
+          </div>
+          <div class="thumb-body">
+            <span class="badge badge-blue" style="align-self:flex-start;">${v.team_short}</span>
+            <div class="thumb-title">${v.title}</div>
+            <div class="muted small">${v.date} · ${v.channel}</div>
+          </div>
+        </button>`
+      )
+      .join("");
+
+    grid.querySelectorAll(".video-thumb-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        activeVideoId = card.getAttribute("data-vid");
+        renderVideoPlaylist(teamFilter, false);
+      });
+    });
+
+    loadVideoIntoPlayer(activeVideoId, 0, false);
+    renderActiveVideoClips();
+  }
+
+  function loadVideoIntoPlayer(videoId, startSeconds = 0, autoplay = false) {
+    const v = (DATA.videoteca.videos || []).find((x) => x.id === videoId);
+    if (!v) return;
+    const startParam = startSeconds > 0 ? `&start=${startSeconds}` : "";
+    const autoParam = autoplay ? `&autoplay=1` : "";
+    document.getElementById("video-iframe-container").innerHTML = `
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/${v.youtube_id}?rel=0${startParam}${autoParam}"
+        title="${v.title}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>`;
+
+    document.getElementById("video-meta-bar").innerHTML = `
+      <div>
+        <span class="badge badge-green">${v.relevance}</span>
+        <h3 style="margin-top:0.35rem;font-size:1.04rem;">${v.title}</h3>
+        <p class="muted small">${v.competition} · Emitido: ${v.date} · Canal: ${v.channel} (${v.duration})</p>
+      </div>
+      <a class="btn btn-outline" href="${v.url}${startSeconds > 0 ? "&t=" + startSeconds + "s" : ""}" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+    `;
+
+    document.getElementById("video-analyst-focus").innerHTML = `
+      <h4>🔍 Guía de Observación Táctica para el Entrenador</h4>
+      <p class="muted small">${v.analyst_focus}</p>
+    `;
+  }
+
+  function renderActiveVideoClips() {
+    const box = document.getElementById("video-clips-list");
+    const map = loadSavedClips();
+    const clips = map[activeVideoId] || [];
+
+    if (clips.length === 0) {
+      box.innerHTML = `<div class="muted small" style="padding:0.65rem 0;">Aún no has guardado cortes en este partido. Añade un minuto arriba (ej. <code>12:40</code>) para crear marcadores clicables de vídeo.</div>`;
+      return;
+    }
+
+    box.innerHTML = clips
+      .map(
+        (c, idx) => `
+        <div class="clip-item">
+          <div>
+            <button type="button" class="clip-jump-btn" data-sec="${c.seconds}">▶ ${c.time}</button>
+            <strong>${c.tag}:</strong> <span>${c.note}</span>
+          </div>
+          <button type="button" class="clip-del-btn" data-del="${idx}" title="Eliminar corte">✕</button>
+        </div>`
+      )
+      .join("");
+
+    box.querySelectorAll(".clip-jump-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        loadVideoIntoPlayer(activeVideoId, Number(btn.getAttribute("data-sec")), true);
+      });
+    });
+
+    box.querySelectorAll(".clip-del-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-del"));
+        const curMap = loadSavedClips();
+        if (curMap[activeVideoId]) {
+          curMap[activeVideoId].splice(idx, 1);
+          saveClipsMap(curMap);
+          renderActiveVideoClips();
+        }
+      });
+    });
+  }
+
   function renderAllCharts() {
     const curJ = Number(document.getElementById("jornada-prep-select").value || 1);
     renderMatchPrep(curJ);
@@ -1318,6 +1597,7 @@
     renderPaceChart();
     renderH2HCards();
     initScoutingTab();
+    initVideotecaTab();
     initScorersTab();
     renderProjectionsAndRoadmap();
     initSimulator();

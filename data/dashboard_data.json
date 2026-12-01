@@ -6,7 +6,7 @@
     "competition": "Lliga Catalana Infantil Femenina · Segunda Fase – Sèrie A1 – Grup B",
     "our_team": "Club Handbol Igualada A",
     "our_team_short": "CH Igualada A",
-    "last_updated": "2026-12-01 16:19 CET",
+    "last_updated": "2026-12-01 17:41 CET",
     "auto_update_schedule": "Cada lunes a las 07:00 CET vía GitHub Actions (iSquad Live Sync)",
     "urls": {
       "phase2_grup_b": "https://resultadosbalonmano.isquad.es/maqueta/#v=tabla&t=17&am=0&s=1&se=0&temp=2627&cat=3082&comp=211818&id=1041165",
@@ -7824,6 +7824,248 @@
       ]
     }
   ],
+  "videoteca": {
+    "videos": [
+      {
+        "id": "sqv-morvedre-2026",
+        "youtube_id": "6pwvQndPJ_8",
+        "url": "https://www.youtube.com/watch?v=6pwvQndPJ_8",
+        "title": "H. Sant Quirze Verd vs BM Morvedre · Infantil Femenino",
+        "team": "Handbol Sant Quirze Verd",
+        "team_short": "H. Sant Quirze Verd",
+        "competition": "Cto. España Infantil Femenino · Sector G",
+        "date": "14-05-2026",
+        "duration": "1:26:10",
+        "channel": "ED Fundación Victoria",
+        "relevance": "Prioridad J1 (13/12) · Generación 2013 en pista",
+        "analyst_focus": "Observar su presión defensiva, velocidad de 1ª y 2ª oleada tras recuperación y cómo gestionan ventajas cortas en los últimos 10 minutos."
+      },
+      {
+        "id": "sqv-alcobendas-2026",
+        "youtube_id": "zgy8qZG2Uq4",
+        "url": "https://www.youtube.com/watch?v=zgy8qZG2Uq4",
+        "title": "Sant Quirze Verd vs Academia BM Alcobendas · Infantil Femenino",
+        "team": "Handbol Sant Quirze Verd",
+        "team_short": "H. Sant Quirze Verd",
+        "competition": "Cto. España Infantil Femenino · Sector G",
+        "date": "15-05-2026",
+        "duration": "1:26:33",
+        "channel": "ED Fundación Victoria",
+        "relevance": "Prioridad J1 (13/12) · Ataque posicional ante defensa cerrada",
+        "analyst_focus": "Analizar sus cruces y fijaciones par-impar de primera línea cuando el rival les impide correr, y detectar puntos débiles en su repliegue exterior."
+      },
+      {
+        "id": "chi-ribes-nov2026",
+        "youtube_id": "MVpOnykyoVY",
+        "url": "https://www.youtube.com/watch?v=MVpOnykyoVY",
+        "title": "CH Igualada A (27–31) MGC Mútua Handbol Ribes · 1ª Fase Grup B (J8)",
+        "team": "Mgc Mutua Handol Ribes Ecoclean",
+        "team_short": "MGC H. Ribes",
+        "competition": "Lliga Catalana Infantil Femenina 2026/27 · Grup B",
+        "date": "14-11-2026",
+        "duration": "1:10:05",
+        "channel": "CHIOFICIAL (@CHIOFICIAL)",
+        "relevance": "¡Temporada actual 26/27! Duelo directo en Les Comes",
+        "analyst_focus": "Bloque matinal (el partido empieza tras el Igualada B-Terrassa, 10:30h). Vídeo imprescindible: auditar qué pérdidas nuestras originaron sus contraataques y cómo repartieron el tiro exterior #2 June Julián, #37 Elena Díez y #68 Núria Raventós."
+      },
+      {
+        "id": "roca-egara-abr2026",
+        "youtube_id": "xFriKCE4IWg",
+        "url": "https://www.youtube.com/watch?v=xFriKCE4IWg",
+        "title": "H. Ègara vs Mubak BM La Roca 1953 · 2ª Fase Nivell 1",
+        "team": "Mubak BM la Roca",
+        "team_short": "Mubak BM La Roca",
+        "competition": "1ª Catalana Nivell 1 (Generación entrante a Infantil)",
+        "date": "11-04-2026",
+        "duration": "1:37:22",
+        "channel": "Handbol Ègara",
+        "relevance": "Prioridad J2 (20/12) · Base generacional actual",
+        "analyst_focus": "Observar fundamentos individuales y estructura defensiva presionante de la generación que nutre la plantilla actual de La Roca."
+      },
+      {
+        "id": "roca-garbi-top4",
+        "youtube_id": "tFsxQjZ5h9I",
+        "url": "https://www.youtube.com/watch?v=tFsxQjZ5h9I",
+        "title": "CH Garbí vs BM La Roca · Semifinal Top-4 Infantil Femení",
+        "team": "Mubak BM la Roca",
+        "team_short": "Mubak BM La Roca",
+        "competition": "Top-4 Infantil Femení FCH",
+        "date": "01-06-2024",
+        "duration": "1:26:55",
+        "channel": "CH Garbí Palafrugell",
+        "relevance": "Modelo táctico de escuela Infantil Femení BM La Roca",
+        "analyst_focus": "Referencia del ADN táctico de La Roca en categoría Infantil: control largo de posesión (47,7 goles/PJ) y ayudas cerradas en el centro del 6:0 / 5:1."
+      },
+      {
+        "id": "roca-amposta-top4",
+        "youtube_id": "o0qqObGd8k0",
+        "url": "https://www.youtube.com/watch?v=o0qqObGd8k0",
+        "title": "BM La Roca vs CH Amposta · 3º y 4º Top-4 Infantil Femení",
+        "team": "Mubak BM la Roca",
+        "team_short": "Mubak BM La Roca",
+        "competition": "Top-4 Infantil Femení FCH",
+        "date": "02-06-2024",
+        "duration": "1:27:36",
+        "channel": "CH Garbí Palafrugell",
+        "relevance": "Modelo táctico Infantil Femení BM La Roca",
+        "analyst_focus": "Útil para observar gestión de marcador ajustado y variantes de golpe franco de escuela BM La Roca."
+      },
+      {
+        "id": "sarria-colores-2026",
+        "youtube_id": "-Ete7hsxCq8",
+        "url": "https://www.youtube.com/watch?v=-Ete7hsxCq8",
+        "title": "Gran Final Sector: UE Sarrià vs BM Colores · Infantil Femenina",
+        "team": "Unio Esportiva Sarrià",
+        "team_short": "UE Sarrià",
+        "competition": "Sector Cto. España Infantil Femenina",
+        "date": "17-05-2026",
+        "duration": "1:55:25",
+        "channel": "UESarrià (UES)",
+        "relevance": "Alta calidad (cámara cenital + marcador) · Gen. 2013 presente",
+        "analyst_focus": "Identificar a las jugadoras de 1er año (2013) que ahora lideran el equipo 26/27 (especialmente Maya Andrada #35 y Elena Gómez #36) y su sistema defensivo en pista propia."
+      },
+      {
+        "id": "sarria-granollers-rfebm-2026",
+        "youtube_id": "cnUEgluIpVY",
+        "url": "https://www.youtube.com/watch?v=cnUEgluIpVY",
+        "title": "KH-7 BM Granollers vs Unió Esportiva Sarrià · Fase Final Cto. España",
+        "team": "Unio Esportiva Sarrià",
+        "team_short": "UE Sarrià",
+        "competition": "Fase Final #CDEInfantilBM Femenino (RFEBM)",
+        "date": "31-05-2026",
+        "duration": "1:30:56",
+        "channel": "RFEBM Oficial",
+        "relevance": "Realización TV oficial RFEBM · Duelo catalán Infantil",
+        "analyst_focus": "Comparar cómo responde UE Sarrià ante presión alta y ritmo alto de un rival catalán de Drets Esportius."
+      },
+      {
+        "id": "santboi-cup-d1-2026",
+        "youtube_id": "W80Iy7cnWs8",
+        "url": "https://www.youtube.com/watch?v=W80Iy7cnWs8",
+        "title": "Sant Boi Cup IX – Día 1 (Pretemporada 2026/27 en CEM Pau Gasol)",
+        "team": "Llibreria Barbus Handbol Cooperativa Sant Boi A",
+        "team_short": "Coop. Sant Boi A",
+        "competition": "Torneo Pretemporada 2026/27 · CEM Pau Gasol",
+        "date": "05-09-2026",
+        "duration": "11:49:00",
+        "channel": "H. Cooperativa Sant Boi",
+        "relevance": "Temporada actual 26/27 · Misma pista de la J7",
+        "analyst_focus": "Emisión continua de jornada completa en el CEM Pau Gasol (pista que visitamos en J7 el 14/02): permite ver dimensiones, bote/iluminación y bloques de base de Sant Boi."
+      },
+      {
+        "id": "santboi-cup-d2-2026",
+        "youtube_id": "TxlB2CFHHgk",
+        "url": "https://www.youtube.com/watch?v=TxlB2CFHHgk",
+        "title": "Sant Boi Cup IX – Día 2 (Pretemporada 2026/27 en CEM Pau Gasol)",
+        "team": "Llibreria Barbus Handbol Cooperativa Sant Boi A",
+        "team_short": "Coop. Sant Boi A",
+        "competition": "Torneo Pretemporada 2026/27 · CEM Pau Gasol",
+        "date": "06-09-2026",
+        "duration": "11:54:00",
+        "channel": "H. Cooperativa Sant Boi",
+        "relevance": "Temporada actual 26/27 · Fases finales torneo base",
+        "analyst_focus": "Segunda jornada íntegra del torneo de septiembre 2026 en Sant Boi; localizar franjas de categoría Infantil Femenina para ver a #66 Naia López y #98 Júlia Hinojosa."
+      },
+      {
+        "id": "santboi-top4-final",
+        "youtube_id": "cM57V2Cm_io",
+        "url": "https://www.youtube.com/watch?v=cM57V2Cm_io",
+        "title": "Top-4 Infantil Femení – Final (Sede CEM Pau Gasol Sant Boi)",
+        "team": "Llibreria Barbus Handbol Cooperativa Sant Boi A",
+        "team_short": "Coop. Sant Boi A",
+        "competition": "Fase Final Top-4 Infantil Femení FCH",
+        "date": "25-05-2025",
+        "duration": "1:21:23",
+        "channel": "H. Cooperativa Sant Boi",
+        "relevance": "Referencia Infantil Femení en pista CEM Pau Gasol",
+        "analyst_focus": "Referencia de realización y estructura defensiva de ritmo bajo característica del club en Infantil Femení."
+      },
+      {
+        "id": "chi-cardedeu-nov2026",
+        "youtube_id": "NH90BXMan9Y",
+        "url": "https://www.youtube.com/watch?v=NH90BXMan9Y",
+        "title": "CH Igualada A (29–21) CH Cardedeu Vermell · 1ª Fase Grup B (J10)",
+        "team": "Club Handbol Igualada A",
+        "team_short": "CH Igualada A",
+        "competition": "Lliga Catalana Infantil Femenina 2026/27 · Grup B",
+        "date": "29-11-2026",
+        "duration": "Partido completo",
+        "channel": "CHIOFICIAL (@CHIOFICIAL)",
+        "relevance": "Auto-Scouting Propio · Nuestro mejor partido defensivo (21 GC)",
+        "analyst_focus": "Modelo a replicar en esta 2ª Fase: analizar la intensidad defensiva y ayudas en Les Comes que dejaron a un equipo de 28 GF/PJ en solo 21 goles."
+      },
+      {
+        "id": "chi-amposta-sep2026",
+        "youtube_id": "8XQocQBCRig",
+        "url": "https://www.youtube.com/watch?v=8XQocQBCRig",
+        "title": "CH Igualada A (33–22) CH Amposta · 1ª Fase Grup B (J2)",
+        "team": "Club Handbol Igualada A",
+        "team_short": "CH Igualada A",
+        "competition": "Lliga Catalana Infantil Femenina 2026/27 · Grup B",
+        "date": "26-09-2026",
+        "duration": "Partido completo",
+        "channel": "CHIOFICIAL (@CHIOFICIAL)",
+        "relevance": "Auto-Scouting Propio · Transición ofensiva en Les Comes",
+        "analyst_focus": "Comparar la fluidez ofensiva de este 33-22 en casa frente al atasco sufrido en la vuelta en Amposta (28-22) para preparar salidas cerradas."
+      }
+    ],
+    "live_channels": [
+      {
+        "team": "Club Handbol Igualada A",
+        "platform": "YouTube (@CHIOFICIAL)",
+        "url": "https://www.youtube.com/@CHIOFICIAL/streams",
+        "note": "Emite en abierto partidos de Infantil Femení A en Les Comes"
+      },
+      {
+        "team": "Handbol Sant Quirze Verd",
+        "platform": "YouTube (@handbolsantquirze1953)",
+        "url": "https://www.youtube.com/@handbolsantquirze1953/streams",
+        "note": "Directos habituales Sènior y fases especiales"
+      },
+      {
+        "team": "Mubak BM la Roca",
+        "platform": "MyPlay Cámara Directo Pabellón",
+        "url": "https://app.myplay.com/public-live?liveId=Laroca",
+        "note": "Señal en vivo cuando hay partido activo en La Roca (sin archivo diferido)"
+      },
+      {
+        "team": "Mubak BM la Roca",
+        "platform": "YouTube (@bmlaroca4891)",
+        "url": "https://www.youtube.com/@bmlaroca4891/streams",
+        "note": "Canal oficial BM La Roca"
+      },
+      {
+        "team": "Mgc Mutua Handol Ribes Ecoclean",
+        "platform": "YouTube (@handbolribes)",
+        "url": "https://www.youtube.com/@handbolribes/streams",
+        "note": "Canal oficial Club Handbol Ribes"
+      },
+      {
+        "team": "Llibreria Barbus Handbol Cooperativa Sant Boi A",
+        "platform": "YouTube (@handbolcooperativasantboi)",
+        "url": "https://www.youtube.com/@handbolcooperativasantboi/streams",
+        "note": "Torneos base (Sant Boi Cup), Top-4 y equipos Sènior"
+      },
+      {
+        "team": "Unio Esportiva Sarrià",
+        "platform": "YouTube (@UESarriàUES)",
+        "url": "https://www.youtube.com/@UESarri%C3%A0UES/streams",
+        "note": "Directos en Pavelló UE Sarrià y sectores estatales"
+      },
+      {
+        "team": "Handbol Poblenou Blanc",
+        "platform": "YouTube (@HandbolPoblenou-Hp9)",
+        "url": "https://www.youtube.com/@HandbolPoblenou-Hp9/videos",
+        "note": "Sube partidos semanales de base (vigilar por si suben Inf. Femení en 2ª Fase)"
+      },
+      {
+        "team": "Ceh Vendrell",
+        "platform": "YouTube (Escola Handbol El Vendrell)",
+        "url": "https://www.youtube.com/@escolahandbolelvendrell8217",
+        "note": "Sin emisiones regulares de partidos en 1ª Fase"
+      }
+    ]
+  },
   "phase2": {
     "group_id": "1041165",
     "group_name": "Segunda Fase - Sèrie A1 - Grup B",
