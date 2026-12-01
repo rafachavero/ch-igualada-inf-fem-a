@@ -1,0 +1,80 @@
+name: Actualización Semanal Lunes (iSquad FCH) & GitHub Pages
+
+on:
+  schedule:
+    # Todos los lunes a las 06:00 UTC (07:00 CET invierno / 08:00 CEST verano)
+    - cron: "0 6 * * 1"
+  workflow_dispatch: # Permite actualizar manualmente con 1 clic en cualquier momento
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-data-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync_isquad:
+    name: Sincronizar resultados y recalcular analítica (Lunes)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias y navegador headless Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Extraer datos en vivo de iSquad y recalcular Monte Carlo (25.000 sims)
+        run: python scripts/update_data.py
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard_data.json data/dashboard_data.js
+          if git diff --staged --quiet; then
+            echo "Sin cambios respecto a la última sincronización."
+          else
+            git commit -m "chore(data): actualización automática lunes iSquad FCH ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
+
+  deploy_pages:
+    name: Publicar Web en GitHub Pages
+    needs: [sync_isquad]
+    if: always() && (needs.sync_isquad.result == 'success' || needs.sync_isquad.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repositorio actualizado
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaquetar aplicación web
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Desplegar a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

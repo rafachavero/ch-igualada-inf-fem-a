@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CH Igualada Infantil Femení A · Hub de Scouting & Analítica FCH</title>
+  <meta name="description" content="Plataforma de inteligencia deportiva, scouting táctico, goles y simulación para el Club Handbol Igualada Infantil Femení A (Lliga Catalana Sèrie A1 - Grup B)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="club-crest" aria-hidden="true">CHI</div>
+        <div>
+          <div class="eyebrow">FEDERACIÓ CATALANA D'HANDBOL · TEMPORADA 2026/2027</div>
+          <h1>Club Handbol Igualada · Infantil Femení A</h1>
+          <p class="subtitle" id="comp-subtitle">Lliga Catalana · Segunda Fase – Sèrie A1 – Grup B</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="sync-pill" title="Sincronización automática cada lunes a las 07:00 CET mediante GitHub Actions desde iSquad">
+          <span class="pulse-dot"></span>
+          <div>
+            <div class="sync-label">Auto-Sync Lunes · iSquad</div>
+            <div class="sync-time" id="last-updated-label">Cargando…</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="theme-toggle" type="button" title="Cambiar modo claro / oscuro">
+          ☀️ / 🌙
+        </button>
+        <button class="btn btn-outline" id="print-btn" type="button" title="Imprimir vista actual para cuerpo técnico">
+          🖨️ Imprimir
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Módulos de análisis">
+      <div class="container nav-tabs-inner">
+        <button class="tab-btn active" data-tab="overview" type="button">🎯 Pizarra & Próximo Rival</button>
+        <button class="tab-btn" data-tab="charts" type="button">📊 Gráficas y Goles</button>
+        <button class="tab-btn" data-tab="scouting" type="button">🔍 Scouting Exhaustivo (8)</button>
+        <button class="tab-btn" data-tab="scorers" type="button">🥅 Goleadoras & Actas</button>
+        <button class="tab-btn" data-tab="calendar" type="button">🗓️ Calendario & Simulador</button>
+        <button class="tab-btn" data-tab="phase1" type="button">📚 Archivo 1ª Fase (80 PJ)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: OVERVIEW & NEXT RIVAL -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="kpi-grid" id="hero-kpis"></div>
+
+      <!-- NEXT MATCH TACTICAL PREP -->
+      <div class="card highlight-card">
+        <div class="card-header-flex">
+          <div>
+            <span class="badge badge-blue" id="prep-badge">FICHA TÁCTICA AUTOMÁTICA DEL ENTRENADOR</span>
+            <h2 id="prep-title">Preparación de Partido</h2>
+          </div>
+          <div class="control-group">
+            <label for="jornada-prep-select">Analizar Jornada:</label>
+            <select id="jornada-prep-select" class="select-input"></select>
+          </div>
+        </div>
+
+        <div class="matchup-grid">
+          <div class="matchup-scoreboard" id="matchup-scoreboard"></div>
+          <div class="matchup-radar-box">
+            <h3 class="chart-subtitle">Comparativa de Perfil Táctico (Escala 0–100)</h3>
+            <div class="canvas-wrap canvas-sm">
+              <canvas id="radarMatchupChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-plan-grid" id="coach-plan-boxes"></div>
+      </div>
+
+      <!-- LIVE STANDINGS / COMPARATIVE RADIOGRAPHY -->
+      <div class="two-col-layout">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2>Radiografía Comparativa del Nuevo Grupo</h2>
+              <p class="muted">Métricas normalizadas por partido de los 8 equipos (1ª Fase oficial: 3 grupos integrados)</p>
+            </div>
+            <div class="segmented" id="overview-metric-mode">
+              <button class="seg-btn active" data-mode="raw" type="button">1ª Fase Global</button>
+              <button class="seg-btn" data-mode="a1" type="button">Solo vs Nivel Sèrie A1</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="comparative-table"></table>
+          </div>
+          <p class="table-footnote">
+            *<strong>Solo vs Nivel Sèrie A1</strong> excluye los partidos ante colistas de 0 puntos (<em>AEH Les Franqueses 0-10</em> en Grup A y <em>Molins 0-8</em> en Grup B) para equiparar con justicia a los 3 clubes procedentes de <strong>Drets Esportius</strong>, donde los 6 rivales eran de Sèrie A1.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h2>Clasificación 2ª Fase · Sèrie A1 Grup B</h2>
+              <p class="muted" id="p2-live-status">Sincronizada con iSquad (`id=1041165`)</p>
+            </div>
+            <a class="btn btn-sm btn-outline" id="isquad-p2-link" href="#" target="_blank" rel="noopener">Abrir iSquad ↗</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="p2-live-table"></table>
+          </div>
+
+          <div class="strategic-pillars">
+            <h3>🔑 3 Claves Estratégicas para Ganar el Grupo / Top-2</h3>
+            <div class="pillar-item">
+              <span class="pillar-num">1</span>
+              <div>
+                <strong>La «Regla de los 25 Goles» fuera de Les Comes:</strong>
+                Pasamos de encajar <code>25,0 GC/PJ</code> en casa a <code>30,5 GC/PJ</code> fuera. Con nuestro ataque (<code>32,25 GF/PJ</code>), dejar al rival en <strong>≤25 goles</strong> eleva nuestra probabilidad de triunfo por encima del <strong>82%</strong>. Priorizar balance defensivo de exteriores y falta táctica en 9m ante Ribes y Sant Quirze.
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">2</span>
+              <div>
+                <strong>Plan «Rompe-Muros» en las 3 salidas lentas (La Roca, Sant Boi, Vendrell):</strong>
+                Nuestro único tropiezo en Fase 1 llegó en Amposta (<code>28-22</code>) al atascarnos en estático. Ante bloques de 45–48 goles/PJ, acelerar saque de centro y 2ª oleada para llevar el partido a <strong>≥27 goles propios</strong>, donde La Roca (<code>24,7 GF</code>) y Sant Boi (<code>23,2 GF</code>) no llegan.
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">3</span>
+              <div>
+                <strong>Arranque de Diciembre (J1–J2) y gestión del Goal Average particular:</strong>
+                Entre el 2º y el 5º solo hay ~4 pts proyectados. Blindar <em>Les Comes</em> (objetivo 12/14 pts, empezando el <code>13/12</code> ante un Sant Quirze que cedió sus 3 derrotas fuera) y no desconectarse en los últimos 3' a domicilio para proteger el <em>average</em> de vuelta.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHARTS & GOALS -->
+    <section class="tab-panel" id="tab-charts">
+      <div class="section-intro">
+        <div>
+          <h2>Laboratorio Visual de Goles, Ritmo y Eficiencia</h2>
+          <p class="muted">Análisis cruzado ofensivo/defensivo, evolución por jornada y comportamiento local vs visitante.</p>
+        </div>
+        <div class="segmented" id="quadrant-mode-toggle">
+          <button class="seg-btn active" data-qmode="raw" type="button">Cuadrante: Datos Globales</button>
+          <button class="seg-btn" data-qmode="a1" type="button">Cuadrante: Ajustado Sèrie A1</button>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <h3>Mapa de Cuadrantes: Ataque (GF/PJ) vs Solidez Defensiva (GC/PJ)</h3>
+          <p class="muted small">Eje vertical invertido: más arriba = menos goles encajados (mejor defensa). Líneas discontinuas = media del grupo.</p>
+          <div class="canvas-wrap">
+            <canvas id="scatterQuadrantChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h3>Evolución de Goles Anotados vs Encajados por Jornada</h3>
+              <p class="muted small">Detecta picos ofensivos, desconexiones defensivas y regularidad partido a partido.</p>
+            </div>
+            <select id="evolution-team-select" class="select-input"></select>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="teamEvolutionChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Radiografía Local vs Visitante (Goles Encajados y Anotados / PJ)</h3>
+          <p class="muted small">Expone qué rivales bajan lejos de su pista (Sant Quirze) y nuestra alerta defensiva visitante (30,5 GC).</p>
+          <div class="canvas-wrap">
+            <canvas id="homeAwayChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Ritmo de Partido (Goles Totales/PJ) y Rango Ofensivo Mín–Máx</h3>
+          <p class="muted small">Contraste entre el vértigo del CH Igualada A (60,0 goles/PJ) y el cerrojo de Sant Boi A (45,2) y BM La Roca (47,7).</p>
+          <div class="canvas-wrap">
+            <canvas id="paceChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Enfrentamientos Directos Previos en 1ª Fase (Goal Average Particular)</h3>
+        <p class="muted small">Cruces ya disputados entre equipos que coinciden ahora en la Sèrie A1 - Grup B.</p>
+        <div class="h2h-cards-grid" id="h2h-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXHAUSTIVE SCOUTING -->
+    <section class="tab-panel" id="tab-scouting">
+      <div class="section-intro">
+        <div>
+          <h2>Dossieres Tácticos Individuales (CH Igualada A + 7 Rivales)</h2>
+          <p class="muted">Selecciona un equipo para abrir su radiografía completa, plan de partido del entrenador, jugadoras foco y todos sus resultados.</p>
+        </div>
+        <div class="control-group">
+          <label for="scouting-group-filter">Filtrar origen:</label>
+          <select id="scouting-group-filter" class="select-input">
+            <option value="ALL">Todos los grupos (8 equipos)</option>
+            <option value="LC Primera Fase - Grup B">LC Grup B (Ribes, Igualada)</option>
+            <option value="LC Drets Esportius - Grup Únic">Drets Esportius (Sant Quirze, La Roca, Sarrià)</option>
+            <option value="LC Primera Fase - Grup A">LC Grup A (Vendrell, Sant Boi, Poblenou)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="team-selector-strip" id="team-selector-strip"></div>
+      <div id="scouting-detail-container"></div>
+    </section>
+
+    <!-- TAB 4: SCORERS & ACTA AUDIT -->
+    <section class="tab-panel" id="tab-scorers">
+      <div class="alert-banner alert-warning">
+        <div class="alert-icon">⚠️</div>
+        <div>
+          <strong>Nota Técnica de Auditoría sobre Goleadoras iSquad (Categoría Infantil FCH):</strong>
+          En numerosos partidos de 1ª Fase, el acta electrónica simplificada carga el 100% de los goles del equipo en el minuto <code>1'</code> sobre una sola jugadora (la propia web de iSquad advierte: <em>«Su acta carga todos los goles de un equipo en una sola persona»</em>). Para dar información real al cuerpo técnico, este módulo cruza <strong>(1) los registros oficiales del grupo auditados acta por acta</strong> con <strong>(2) el acumulado histórico real de la pestaña Plantilla FCH</strong> de cada club, identificando también a las jugadoras <em>Invitadas</em> (alevines/otro equipo del club) que suben en partidos clave.
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="card">
+          <div class="card-header-flex">
+            <div>
+              <h3>Top Referentes Ofensivas por Acumulado en Plantilla FCH</h3>
+              <p class="muted small">Principales brazos ejecutores registrados en las plantillas oficiales de los 8 equipos.</p>
+            </div>
+            <select id="scorer-team-filter" class="select-input"></select>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="scorersBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Focos de Vigilancia Defensiva y Auditoría de Actas</h3>
+          <p class="muted small">Comparativa entre Goleadoras de 1ª Fase y acumulado real en Plantilla oficial.</p>
+          <div id="scorers-audit-cards" class="scorers-audit-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CALENDAR, PROBABILITIES & SIMULATOR -->
+    <section class="tab-panel" id="tab-calendar">
+      <div class="two-col-layout">
+        <div class="card">
+          <h2>Pronóstico Probabilístico (25.000 Simulaciones Monte Carlo)</h2>
+          <p class="muted small">Calibrado por dureza de grupo de origen, factor cancha (+1,4g) y actualizado automáticamente cada lunes con los resultados reales jugados.</p>
+          <div class="table-responsive">
+            <table class="data-table" id="projections-table"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Probabilidad de Clasificación Final (1º · Top-2 · Top-4)</h3>
+          <p class="muted small">Distribución porcentual de opciones reales en las 14 jornadas.</p>
+          <div class="canvas-wrap">
+            <canvas id="probStackedChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2>Hoja de Ruta de las 14 Jornadas · Club Handbol Igualada A</h2>
+            <p class="muted">Calendario oficial (13/12/2026 – 11/04/2027), proyección de marcador y semáforo competitivo.</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="igualada-roadmap-table"></table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIMULATOR -->
+      <div class="card simulator-card">
+        <div class="card-header-flex">
+          <div>
+            <span class="badge badge-green">SIMULADOR INTERACTIVO PARA EL ENTRENADOR</span>
+            <h2>Calculadora «¿Qué pasa si...?» · Las 14 Jornadas de Sèrie A1 Grup B</h2>
+            <p class="muted small">Introduce resultados hipotéticos en cualquier jornada (o rellena con la proyección estadística) y observa cómo cambia la clasificación final y el <em>goal average</em> al instante.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="sim-fill-ai" type="button">✨ Rellenar con Proyección IA</button>
+            <button class="btn btn-outline" id="sim-reset" type="button">↺ Limpiar Simulación</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-matches-pane">
+            <div class="control-group sim-filter-bar">
+              <label for="sim-jornada-select">Jornada a editar:</label>
+              <select id="sim-jornada-select" class="select-input"></select>
+              <label class="checkbox-label">
+                <input type="checkbox" id="sim-only-igualada" />
+                Ver todas las jornadas del CH Igualada A
+              </label>
+            </div>
+            <div id="sim-matches-list" class="sim-matches-list"></div>
+          </div>
+
+          <div class="sim-table-pane">
+            <h3>Clasificación Resultante de tu Simulación</h3>
+            <div class="table-responsive">
+              <table class="data-table" id="sim-standings-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PHASE 1 ARCHIVE -->
+    <section class="tab-panel" id="tab-phase1">
+      <div class="section-intro">
+        <div>
+          <h2>Archivo Oficial Íntegro · 1ª Fase (80 Partidos Verificados)</h2>
+          <p class="muted">Clasificaciones finales y todos los resultados de los 3 grupos de origen en iSquad.</p>
+        </div>
+        <div class="control-group">
+          <label for="p1-group-select">Seleccionar Grupo 1ª Fase:</label>
+          <select id="p1-group-select" class="select-input"></select>
+          <select id="p1-team-filter" class="select-input">
+            <option value="ALL">Todos los equipos del grupo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="card">
+          <h3 id="p1-standings-title">Clasificación Final</h3>
+          <div class="table-responsive">
+            <table class="data-table" id="p1-standings-table"></table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 id="p1-matches-title">Actas y Resultados (Todas las Jornadas)</h3>
+          <div class="p1-matches-scroll" id="p1-matches-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Club Handbol Igualada · Infantil Femení A</strong> · Plataforma de Inteligencia Deportiva y Scouting FCH.
+      </div>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <script src="data/dashboard_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
