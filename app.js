@@ -412,6 +412,55 @@
           )
           .join("")}
       </tbody>`;
+
+    const digestEl = document.getElementById("p2-jornada-digest");
+    if (digestEl) {
+      const playedJ = [...new Set(p2.schedule.filter((m) => m.played).map((m) => m.jornada))].sort((a, b) => a - b);
+      const unplayedJ = [...new Set(p2.schedule.filter((m) => !m.played).map((m) => m.jornada))].sort((a, b) => a - b);
+      const lastJ = playedJ.length ? playedJ[playedJ.length - 1] : null;
+      const nextJ = unplayedJ.length ? unplayedJ[0] : null;
+      let html = "";
+
+      if (lastJ !== null) {
+        const lastMatches = p2.schedule.filter((m) => m.jornada === lastJ);
+        html += `
+          <div class="plan-box">
+            <h4>✅ Resultados Oficiales · Jornada ${lastJ}</h4>
+            <div style="display:grid;gap:0.35rem;margin-top:0.4rem;">
+              ${lastMatches
+                .map((m) => {
+                  const isOur = m.home === DATA.metadata.our_team || m.away === DATA.metadata.our_team;
+                  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;font-size:0.84rem;padding:0.28rem 0.45rem;border-radius:6px;${isOur ? "background:rgba(59,130,246,0.14);font-weight:700;" : ""}">
+                    <span>${m.home_short} <strong>${m.home_goals} – ${m.away_goals}</strong> ${m.away_short}</span>
+                    <span class="muted small">${m.date}</span>
+                  </div>`;
+                })
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      if (nextJ !== null) {
+        const nextMatches = p2.schedule.filter((m) => m.jornada === nextJ);
+        html += `
+          <div class="plan-box">
+            <h4>⏭️ Próxima Jornada · Jornada ${nextJ}</h4>
+            <div style="display:grid;gap:0.35rem;margin-top:0.4rem;">
+              ${nextMatches
+                .map((m) => {
+                  const isOur = m.home === DATA.metadata.our_team || m.away === DATA.metadata.our_team;
+                  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;font-size:0.84rem;padding:0.28rem 0.45rem;border-radius:6px;${isOur ? "background:rgba(59,130,246,0.14);font-weight:700;" : ""}">
+                    <span>${m.home_short} <span class="muted">vs</span> ${m.away_short}</span>
+                    <span class="muted small">${m.date}${m.venue ? " · " + m.venue : ""}</span>
+                  </div>`;
+                })
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      digestEl.innerHTML = html;
+    }
   }
 
   /* ================= TAB 2: CHARTS & GOALS ================= */
