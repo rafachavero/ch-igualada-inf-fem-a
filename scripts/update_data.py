@@ -9,7 +9,10 @@ y ficha automática del próximo rival para el entrenador del CH Igualada Infant
 from __future__ import annotations
 import asyncio
 import json
+import os
 import re
+import subprocess
+import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -302,14 +305,58 @@ def apply_phase2_updates(
     dataset["phase2"]["schedule"] = enriched_schedule
     dataset["phase2"]["igualada_schedule"] = ig_schedule
     dataset["phase2"]["next_match"] = next_match
-    if scorers_live is not None:
+    if scorers_live:
         dataset["phase2"]["scorers_live"] = scorers_live
 
     json_str = json.dumps(dataset, ensure_ascii=False, indent=2)
     DATA_JSON.write_text(json_str, encoding="utf-8")
     DATA_JS.write_text(f"window.DASHBOARD_DATA = {json_str};\n", encoding="utf-8")
-    print(f"[OK] Sincronización completada ({now_madrid}). Nuevos marcadores actualizados: {updated_count}.")
+    print(f"[OK] Sincronización local completada ({now_madrid}). Nuevos marcadores actualizados: {updated_count}.")
     return updated_count
+
+
+def publish_to_github_if_local() -> None:
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" or "--no-push" in sys.argv:
+        return
+
+    print("[GitHub] Subiendo datos actualizados a GitHub Pages...")
+    try:
+        subprocess.run(
+            ["git", "add", "data/dashboard_data.json", "data/dashboard_data.js"],
+            cwd=BASE_DIR,
+            check=True,
+        )
+        diff_res = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE_DIR)
+        if diff_res.returncode == 0:
+            print("[GitHub] No hay cambios pendientes de subir.")
+            return
+
+        now_str = datetime.now(ZoneInfo("Europe/Madrid")).strftime("%Y-%m-%d %H:%M")
+        subprocess.run(
+            ["git", "commit", "-m", f"chore(sync): actualizacion iSquad ({now_str})"],
+            cwd=BASE_DIR,
+            check=True,
+        )
+        subprocess.run(
+            ["git", "pull", "--rebase", "--autostash", "origin", "main"],
+            cwd=BASE_DIR,
+            check=True,
+        )
+        subprocess.run(
+            ["git", "push", "origin", "main"],
+            cwd=BASE_DIR,
+            check=True,
+        )
+        print(
+            "\n============================================================\n"
+            "[OK] PUBLICADO EN GITHUB PAGES!\n"
+            "En ~25 segundos estara visible en:\n"
+            "  https://rafachavero.github.io/ch-igualada-inf-fem-a/\n"
+            "(Recuerda pulsar Ctrl + F5 en el navegador para refrescar)\n"
+            "============================================================"
+        )
+    except Exception as exc:
+        print(f"[WARN] Los datos locales se actualizaron, pero fallo git push: {exc}")
 
 
 async def main() -> None:
@@ -320,6 +367,7 @@ async def main() -> None:
     scraped_scores, scorers_live = await scrape_phase2_live()
     print(f"[iSquad Sync] Filas de calendario leídas: {len(scraped_scores)} | Goleadoras 2ªF: {len(scorers_live)}")
     apply_phase2_updates(dataset, scraped_scores, scorers_live)
+    publish_to_github_if_local()
 
 
 if __name__ == "__main__":
